@@ -1,20 +1,41 @@
 # Muse AI Skills
 
-A small, public set of skills for **Muse**, Meta's AI assistant at [muse.ai](https://muse.ai). Each skill is plain text: a `SKILL.md` that tells Muse how to do one job, when to start, what the answer must look like, and what it must never do.
+A public set of skills for **Muse**, Meta's AI assistant at [muse.ai](https://muse.ai). Each skill is plain text: a `SKILL.md` that tells Muse how to do one job, when to start, what the answer must look like, and what it must never do.
 
-No API keys, no installers, no background code. You read the whole skill before you use it.
+No keys, no installers, no background code. You can read the whole skill before you use it.
 
 ## Skills
 
+### Documents and research
+
 | Skill | What it does | Trigger phrases |
 |---|---|---|
-| `pptx-to-markdown` | Turns a PowerPoint deck into reviewable Markdown notes, keeping slide order, tables and speaker notes, and flagging what did not survive the conversion. | "convert this deck to markdown", "turn the pptx into notes", "extract the slides" |
+| `pptx-to-markdown` | Turns a PowerPoint deck into reviewable Markdown notes, keeping slide order, tables and speaker notes, and flagging what did not survive the conversion. | "convert this deck to markdown", "turn the pptx into notes" |
 | `academic-literature-search` | Builds a traceable reading list for a research question, checks metadata against public scholarly records, and says what each source does and does not support. | "find papers on", "build a literature list", "do a literature review" |
-| `php-shared-session-failover-demo` | Plans and evidences a staging demo that PHP server-side sessions survive a load-balancer failover, with a redacted probe page and a real rollback. | "demo shared php sessions", "prove session failover", "test session persistence across nodes" |
-| `web-animation-performance` | Finds the paint-bound property behind a janky animation, replaces it with a compositor-layer equivalent, and measures the difference instead of eyeballing it. | "the animation is janky", "fix animation performance", "why does this stutter" |
 | `docx-merge-preserving-headers` | Merges two Word files at the package level so each keeps its own headers, footers and page setup, then verifies by rendered line positions. | "merge these word files", "combine two docs but keep headers" |
 | `excel-dynamic-workbook` | Builds multi-sheet workbooks on live dynamic-array formulas that survive a month change, and verifies every cell against an independent calculation. | "build an excel workbook", "make a monthly summary sheet" |
-| `evidence-based-verification` | Checks the criterion the request actually named, measures the quantity that must change, and reports verified, changed and discussed as separate states. | "verify this actually works", "prove it before you say done" |
+
+### Design and frontend
+
+| Skill | What it does | Trigger phrases |
+|---|---|---|
+| `taste-skill` | Sets hierarchy, type, palette, responsive composition, interaction states and an anti-generic review before code is written. | "make this UI feel premium", "this page looks AI-generated" |
+| `soft-skill` | The craft layer that separates a premium build from a template: spacing scale, type ladder, layered depth, controlled motion, pre-delivery audit. | "make it look expensive", "this feels like a template" |
+| `minimalist-skill` | Quiet editorial direction: warm monochrome, strong typographic contrast, flat components, a banned list that keeps it from drifting back. | "make it minimal", "editorial style" |
+| `redesign-skill` | Audits an existing interface for generic patterns, ranks fixes by impact against effort, and upgrades without erasing identity. | "redesign this page", "upgrade the design" |
+| `stitch-skill` | Writes a `DESIGN.md` with atmosphere dials, palette roles, type ladder, component behaviour and anti-patterns that keeps generated screens consistent. | "write a design system doc", "create DESIGN.md" |
+| `web-animation-performance` | Finds the paint-bound property behind jank, replaces it with a compositor-layer equivalent, and measures the difference instead of eyeballing it. | "the animation is janky", "fix animation performance" |
+
+### Engineering discipline
+
+| Skill | What it does | Trigger phrases |
+|---|---|---|
+| `evidence-based-verification` | Checks the criterion the request actually named, measures the quantity that must change, and separates verified, changed and discussed. | "verify this actually works", "prove it before you say done" |
+| `reasoning-discipline` | Evidence and root-cause moves for high-friction work: verify at source, enumerate causes, refresh state, separate fix from mitigation. | "we already tried this", "it failed again" |
+| `explain-the-number` | Five questions to answer before reporting any measurement, plus the traps that have already produced convincing false answers. | "where did that number come from", "is it really faster" |
+| `blast-radius` | Lists every path a small change can travel, demands a runnable check per path, and requires a proven safety claim. | "will this break anything else", "check the blast radius" |
+| `tdd` | Cheapest test path first, a test that fails for the right reason, then proof of the red-to-green transition. | "write a test for this bug", "prove the fix works" |
+| `output-skill` | Delivers whole files instead of skeletons: bans elision markers and pauses at a clean boundary when length runs out. | "give me the full file", "don't truncate" |
 
 ## Install in Muse
 
@@ -22,13 +43,22 @@ Muse installs a skill from a chat message, not from a marketplace. Every skill h
 
 - [`install-prompts/pptx-to-markdown.md`](install-prompts/pptx-to-markdown.md)
 - [`install-prompts/academic-literature-search.md`](install-prompts/academic-literature-search.md)
-- [`install-prompts/php-shared-session-failover-demo.md`](install-prompts/php-shared-session-failover-demo.md)
-- [`install-prompts/web-animation-performance.md`](install-prompts/web-animation-performance.md)
 - [`install-prompts/docx-merge-preserving-headers.md`](install-prompts/docx-merge-preserving-headers.md)
 - [`install-prompts/excel-dynamic-workbook.md`](install-prompts/excel-dynamic-workbook.md)
+- [`install-prompts/taste-skill.md`](install-prompts/taste-skill.md)
+- [`install-prompts/soft-skill.md`](install-prompts/soft-skill.md)
+- [`install-prompts/minimalist-skill.md`](install-prompts/minimalist-skill.md)
+- [`install-prompts/redesign-skill.md`](install-prompts/redesign-skill.md)
+- [`install-prompts/stitch-skill.md`](install-prompts/stitch-skill.md)
+- [`install-prompts/web-animation-performance.md`](install-prompts/web-animation-performance.md)
 - [`install-prompts/evidence-based-verification.md`](install-prompts/evidence-based-verification.md)
+- [`install-prompts/reasoning-discipline.md`](install-prompts/reasoning-discipline.md)
+- [`install-prompts/explain-the-number.md`](install-prompts/explain-the-number.md)
+- [`install-prompts/blast-radius.md`](install-prompts/blast-radius.md)
+- [`install-prompts/tdd.md`](install-prompts/tdd.md)
+- [`install-prompts/output-skill.md`](install-prompts/output-skill.md)
 
-1. Open the prompt file for the skill you want, for example [`install-prompts/pptx-to-markdown.md`](install-prompts/pptx-to-markdown.md).
+1. Open the prompt file for the skill you want.
 2. Copy the whole file.
 3. Paste it into a chat with Muse at [muse.ai](https://muse.ai) and send.
 4. Muse saves the source as `~/workspace/skills/<name>/SKILL.md` and replies with the trigger phrases. If the name is already taken, Muse may offer to save it under a different name; keep both or replace.
@@ -42,8 +72,8 @@ This repo also works as a project skills repo for [Muse Code](https://dev.meta.a
 ```bash
 git clone https://github.com/jueda12/muse-ai-skills.git
 cd muse-ai-skills
-muse skills validate .agents/skills/pptx-to-markdown
-muse skills install .agents/skills/pptx-to-markdown --scope user
+muse skills validate .agents/skills/taste-skill
+muse skills install .agents/skills/taste-skill --scope user
 ```
 
 Or keep the repo as a project and open Muse Code inside it after trusting the workspace.
@@ -83,6 +113,10 @@ Each file opens with frontmatter holding `name` and a one-line `description` tha
 - Do not assume a specific operating system, tool or vendor. Describe the operation; name a tool only when it is actually present.
 - Keep private context out: no absolute local paths, client names, host names or account details.
 - Treat access controls, licences, paywalls and staging boundaries as fixed limits, not obstacles.
+
+## Provenance
+
+These skills were written for this repository, drawing on operating experience with agent tooling: measurement traps, layout and animation costs, document package internals, spreadsheet formula behaviour, and verification habits. They are self-contained text; no third-party code is bundled.
 
 ## Licence
 
