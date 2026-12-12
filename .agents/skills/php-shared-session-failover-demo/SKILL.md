@@ -1,5 +1,8 @@
 ---
 name: php-shared-session-failover-demo
+metadata:
+  display-name: PHP Shared Session Failover Demo
+  short-description: Safely demonstrate shared PHP sessions across failover nodes
 description: 在隔离的预发布环境验证多节点 PHP 共享会话在负载切换后的连续性；当需要演示或排查会话存储与故障切换时使用。
 ---
 

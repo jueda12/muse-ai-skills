@@ -1,5 +1,8 @@
 ---
 name: pptx-to-markdown
+metadata:
+  display-name: Presentation Converter
+  short-description: Convert PPTX slide decks into reviewable Markdown
 description: 将 PPTX 演示文稿提取为可审阅的 Markdown，并核对文字、表格、图片和备注的覆盖情况；当需要把投影片整理为笔记、文档或审阅材料时使用。
 ---
 

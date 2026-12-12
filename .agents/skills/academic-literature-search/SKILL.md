@@ -1,5 +1,8 @@
 ---
 name: academic-literature-search
+metadata:
+  display-name: Academic Literature Search
+  short-description: Find and assess academic literature within lawful access boundaries
 description: 检索、去重、筛选并按证据强度核验学术文献；当用户要求“找论文”“做文献综述”“判断文献是否支持研究问题”时使用。
 ---
 
