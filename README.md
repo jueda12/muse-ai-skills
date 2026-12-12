@@ -1,56 +1,79 @@
-# Meta Muse Code Skills
+# Muse AI Skills
 
-这是一个面向 **Meta Muse Code** 的公开 Agent Skills 仓库，提供可复用的工作流文档。
+A small, public set of skills for **Muse**, Meta's AI assistant at [muse.ai](https://muse.ai). Each skill is plain text: a `SKILL.md` that tells Muse how to do one job, when to start, what the answer must look like, and what it must never do.
 
-> 消费者版 Muse app 不能安装第三方 skills。本仓库仅适用于支持 Agent Skills 的 Muse Code 环境，不是消费者应用的扩展目录。
+No API keys, no installers, no background code. You read the whole skill before you use it.
 
-## 包含的技能
+## Skills
 
-- `pptx-to-markdown`：将 PowerPoint 演示文稿转换为结构化 Markdown，并进行内容核对。
-- `php-shared-session-failover-demo`：在隔离环境中演示多节点 PHP 会话共享与故障切换。
-- `academic-literature-search`：发现、筛选和核验学术文献，遵守合法访问边界。
+| Skill | What it does | Trigger phrases |
+|---|---|---|
+| `pptx-to-markdown` | Turns a PowerPoint deck into reviewable Markdown notes, keeping slide order, tables and speaker notes, and flagging what did not survive the conversion. | "convert this deck to markdown", "turn the pptx into notes", "extract the slides" |
+| `academic-literature-search` | Builds a traceable reading list for a research question, checks metadata against public scholarly records, and says what each source does and does not support. | "find papers on", "build a literature list", "do a literature review" |
+| `php-shared-session-failover-demo` | Plans and evidences a staging demo that PHP server-side sessions survive a load-balancer failover, with a redacted probe page and a real rollback. | "demo shared php sessions", "prove session failover", "test session persistence across nodes" |
 
-## 安装
+## Install in Muse
 
-克隆仓库：
+Muse installs a skill from a chat message, not from a marketplace. Every skill has a paste-ready prompt in [`install-prompts/`](install-prompts).
+
+1. Open the prompt file for the skill you want, for example [`install-prompts/pptx-to-markdown.md`](install-prompts/pptx-to-markdown.md).
+2. Copy the whole file.
+3. Paste it into a chat with Muse at [muse.ai](https://muse.ai) and send.
+4. Muse saves the source as `~/workspace/skills/<name>/SKILL.md` and replies with the trigger phrases. If the name is already taken, Muse may offer to save it under a different name; keep both or replace.
+
+To update, paste the prompt again. To remove a skill, ask Muse to delete that folder.
+
+## Install in Muse Code
+
+This repo also works as a project skills repo for [Muse Code](https://dev.meta.ai/docs/muse-code/extending#skills), which reads the same `SKILL.md` format from `.agents/skills/`.
 
 ```bash
-git clone https://github.com/<组织或用户名>/muse-ai-skills.git
+git clone https://github.com/jueda12/muse-ai-skills.git
 cd muse-ai-skills
+muse skills validate .agents/skills/pptx-to-markdown
+muse skills install .agents/skills/pptx-to-markdown --scope user
 ```
 
-先校验技能清单：
+Or keep the repo as a project and open Muse Code inside it after trusting the workspace.
+
+## Repository layout
+
+```text
+skills/<name>/SKILL.md          canonical source, edited by hand
+install-prompts/<name>.md       generated paste prompt for Muse
+.agents/skills/<name>/SKILL.md  generated mirror for Muse Code
+scripts/build_muse.py           regenerate prompts and mirrors
+scripts/check.py                verify frontmatter, sync, sections and safety scan
+```
+
+Edit the canonical file, then:
 
 ```bash
-muse skills validate .agents/skills
+python scripts/build_muse.py
+python scripts/check.py
 ```
 
-安装到当前用户范围：
+Generated files are committed so the install prompts work straight from GitHub. `check.py` fails if a prompt or mirror drifts from its source, so a stale copy cannot be published by accident.
 
-```bash
-muse skills install --scope user .agents/skills
-```
+## What a skill looks like
 
-## 项目发现
+Each file opens with frontmatter holding `name` and a one-line `description` that ends in trigger phrases, followed by four sections:
 
-Muse Code 会从项目根目录的 `.agents/skills/` 发现项目级技能。将本仓库的 `.agents/skills` 合并或复制到目标项目根目录后，在该项目中再次运行：
+- **Purpose**: the job and why it is worth doing properly.
+- **Workflow**: the steps, in order, including the checks.
+- **Output Contract**: the exact shape of the reply.
+- **Operating Rules**: hard limits, including what the skill must never do.
 
-```bash
-muse skills validate .agents/skills
-```
+## Design rules
 
-项目级技能只影响该项目；用户范围安装则可供该用户的兼容项目使用。请以所用 Muse Code 版本的命令帮助为准。
+- Say what was verified and what was not. A skill that claims an unrun check is worse than one that admits the gap.
+- Never ask for, store or repeat credentials.
+- Do not assume a specific operating system, tool or vendor. Describe the operation; name a tool only when it is actually present.
+- Keep private context out: no absolute local paths, client names, host names or account details.
+- Treat access controls, licences, paywalls and staging boundaries as fixed limits, not obstacles.
 
-## 使用原则
+## Licence
 
-- 使用前阅读对应 `SKILL.md` 的范围、输入和安全要求。
-- 不要将凭据、个人信息或生产环境细节写入演示资料。
-- 先在隔离环境验证，再处理可能影响真实服务的工作。
+MIT. See [LICENSE](LICENSE).
 
-## 贡献
-
-欢迎改进公开、可复现且安全的工作流。提交前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-## 许可证
-
-本仓库采用 [MIT License](LICENSE)。
+This is an independent repository. It is not affiliated with or endorsed by Meta.

@@ -2,67 +2,40 @@
 name: academic-literature-search
 metadata:
   display-name: Academic Literature Search
-  short-description: Find and assess academic literature within lawful access boundaries
-description: 检索、去重、筛选并按证据强度核验学术文献；当用户要求“找论文”“做文献综述”“判断文献是否支持研究问题”时使用。
+  use-when: you need papers on a topic, a literature list or a check on whether a source really supports a claim
+  short-description: Find, screen and verify academic literature lawfully
+description: Build a traceable, relevance-screened reading list for a research question, verify metadata against public scholarly sources, and state honestly what each source does and does not support. Trigger phrases: "find papers on", "build a literature list", "do a literature review", "帮我找论文".
 ---
 
-# 学术文献检索
+## Purpose
 
-## 目标与边界
+Produce a defensible reading list, not a pile of search hits. The job is to separate four things people routinely blur: a paper that is on topic, a paper that measures the construct the user cares about, a paper that supports the claim being made, and a paper the user has actually read. Every entry states which of these it is.
 
-产出可追溯、与研究问题直接相关的文献清单，而不是未经筛选的搜索结果。先在公开、合法的学术索引和出版商页面发现与核验元数据；只有在用户有权访问且明确需要全文时，才使用其已经登录的合法机构或个人访问渠道。
+## Workflow
 
-不得请求、记录、导出或泄露密码、多因素验证码、Cookie、会话信息、代理链接或其他凭据。不得绕过付费墙、访问控制、数字版权保护、验证码、服务限制或许可条款。访问过期时停止并提示用户自行完成登录。
+1. Turn the request into a short search brief: the claim or question being examined, core concepts with synonyms and exclusions, and any constraints on years, discipline, region, method, language or publication type. Ask only about gaps that would materially change the result; otherwise take a reasonable default and label it as an assumption.
+2. Search several complementary public sources rather than one, and normalise each candidate to title, authors, year, venue and DOI. Deduplicate by DOI first, then by normalised title.
+3. Balance the set: foundational work, recent work, a review or two if they exist, and direct empirical or normative sources. Citation counts are a lead, never a quality verdict.
+4. Screen each candidate on: topic match, construct match, population or jurisdiction match, evidence role (direct empirical, theoretical, review, normative, background), and availability (abstract only, open full text, licensed full text).
+5. Treat abstract-level judgement as provisional and say so. Record a reason for every include, hold and exclude.
+6. For any source that will carry a conclusion, work from the full text where the user has lawful access: read method, sample, results, limitations and conclusion. Separate what the authors found from what they cite and from what they speculate.
+7. Grade each read source as directly supports, partially supports, background only, does not support, or contradicts, and cite the section or page that justifies the grade.
+8. Report the list with its verification level attached to every row.
 
-## 1. 明确研究问题
+## Output Contract
 
-从用户目标建立检索简报：
+- A table of roughly six to fifteen priority sources with columns: priority, source (authors, year, title, venue, stable DOI or publisher link), why it matches, evidence role, verification level, access status.
+- For each claim in the user's question: the sources that can carry it, the sources that cannot, and any conclusion the current set does not support.
+- Explicit separation of three states: full text read and checked, abstract screened only, and not yet obtained.
+- A suggested reading order, and the gaps worth filling next.
+- In a read-only request, everything appears in the reply; no files are created unless the user asked for a file.
 
-- 要支持或检验的研究问题、主张或假设；
-- 核心概念、同义词和排除词；
-- 年份、学科、地区、方法、语言与文献类型偏好；
-- 纳入和排除标准；
-- 一篇文献为什么是直接相关，而非只是主题相邻。
+## Operating Rules
 
-仅当缺失约束会实质影响结果时追问；否则采用合理默认值并明确标注。
-
-## 2. 广泛发现与元数据核验
-
-组合使用互补的公开来源，例如 Semantic Scholar、OpenAlex、Crossref、期刊或出版商页面及有针对性的网络检索。对候选条目规范化标题、作者、年份、来源与 DOI；优先按 DOI 去重，再按标准化标题去重。
-
-平衡奠基研究、近期研究、系统综述和直接实证或规范性资料。引用次数只能作为线索，不能替代质量或相关性判断。不要只根据标题断言文献支持某项主张。
-
-## 3. 相关性分级
-
-对每篇候选文献分别判断：
-
-- 主题是否匹配；
-- 研究构念是否真正对应目标概念；
-- 研究对象、情境、样本或法域是否匹配；
-- 证据角色：直接实证、理论框架、综述、规范性依据或背景资料；
-- 可用性：摘要或全文状态、语言、发表类型与日期。
-
-把摘要级判断标为暂定。记录保留、待定或排除的理由。
-
-## 4. 合法全文与深度核验
-
-需要全文时，优先检查开放获取版本、作者合法存档版本或用户已有权访问的出版商版本。下载前确认用途与授权范围；使用稳定 DOI 和公开落地页记录来源，不记录临时会话链接。
-
-对拟纳入最终结论的全文：
-
-1. 阅读方法、样本、结果、限制与结论，不只匹配关键词；
-2. 区分作者自身发现、背景引文与推测；
-3. 摘取能定位的页码或章节、关键统计量及原始语境；
-4. 标记空结果、边界条件、反证和局限；
-5. 给出“直接支持”“有限支持”“仅背景”“不支持”或“相反证据”的结论。
-
-## 5. 交付格式
-
-通常提供 6–15 篇优先文献，并至少包含：
-
-| 优先级 | 文献 | 匹配理由 | 证据角色 | 核验状态 | 获取状态 |
-|---|---|---|---|---|---|
-
-同时给出每个目标论点的推荐引用、不能推出的结论、稳定 DOI 或出版商链接、可访问性说明和建议阅读顺序。明确区分“已读全文核验”“仅摘要初筛”和“尚待获取”。
-
-对只读咨询，不创建本地文件；直接在回复中返回结果及其核验层级。
+- Never request, record or repeat passwords, one-time codes, session data, cookies or proxy links.
+- Never bypass paywalls, licence terms, access controls or bot protections. If access has expired, stop and ask the user to sign in themselves.
+- Do not cite a source whose metadata you have not checked against a public record.
+- Do not present a title or abstract as proof of a finding. Claims about results require the results section.
+- Do not invent DOIs, page numbers, quotes or statistics. If a detail is unavailable, mark it unavailable.
+- Flag preprints and non-peer-reviewed material as such, and note when a source is retracted or heavily contested.
+- Keep the user's confidential research question out of third-party services unless they have agreed to that.

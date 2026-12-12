@@ -1,49 +1,43 @@
 ---
 name: pptx-to-markdown
 metadata:
-  display-name: Presentation Converter
-  short-description: Convert PPTX slide decks into reviewable Markdown
-description: 将 PPTX 演示文稿提取为可审阅的 Markdown，并核对文字、表格、图片和备注的覆盖情况；当需要把投影片整理为笔记、文档或审阅材料时使用。
+  display-name: PPTX to Markdown
+  use-when: you want a slide deck turned into readable notes, documentation or a reviewable diff
+  short-description: Turn a PowerPoint deck into reviewable Markdown notes
+description: Convert a PowerPoint (.pptx) deck into reviewable Markdown, keeping slide order, lists, tables, speaker notes and image placeholders, and flagging anything that needs a human check. Trigger phrases: "convert this deck to markdown", "turn the pptx into notes", "extract the slides", "把这份 PPT 转成 Markdown".
 ---
 
-# PPTX 转 Markdown
+## Purpose
 
-## 目标
+Turn a slide deck into text a person can read, edit and version. The value is not a raw dump: it is a faithful outline plus an honest list of what did not survive the conversion. A deck that silently loses its tables, notes or SmartArt is worse than no conversion, because the loss is invisible until someone relies on the missing content.
 
-将输入的 `.pptx` 转为便于阅读和版本管理的 Markdown，同时保留可追溯的结构信息。输出应明确哪些内容已提取、哪些内容需要人工复核。
+## Workflow
 
-## 输入与输出
+1. Ask for the `.pptx` file, or confirm the exact path the user has already given. If the user only gives a `.pdf` or `.key` export, say plainly that the source deck is needed for structure and notes, and offer to work from the export with reduced fidelity.
+2. Work on a copy in a scratch location. Never modify the original file.
+3. Read the deck structure slide by slide, in presentation order, keeping hidden slides distinguishable from visible ones.
+4. For each slide, write a heading, then its body: titles, bullet levels, numbered lists, tables, chart titles and data labels, image descriptions, and speaker notes.
+5. Convert simple tables to Markdown tables. For merged cells, nested tables or tables wider than roughly eight columns, keep the cell text in reading order and mark the table as needing manual layout work rather than inventing a grid that misleads.
+6. Mark anything that cannot be represented honestly: animations, transitions, embedded audio or video, equations, SmartArt, grouped shapes, layered text boxes, and text baked into images. Describe what it is and where it sits; do not guess at meaning.
+7. Handle repeated furniture consistently: page numbers, running footers and date stamps are excluded by default, and the user is told they were excluded. Their inclusion is an option, not a silent choice.
+8. Verify before reporting: count or sample the visible text runs per slide and compare against what was written; open the output and spot-check that tables did not shift columns, links resolve, and image paths point at files that exist.
+9. Deliver the Markdown plus a short coverage report.
 
-- 输入：用户提供或明确授权访问的 PPTX 文件。
-- 输出：与输入同名或语义清晰的 Markdown 文件；如导出图片，放入相对路径的资源目录。
-- 不要使用绝对路径、私人文件名或未获授权的演示文稿。
+## Output Contract
 
-## 跨平台流程
+- One Markdown file, or a set of files with an explicit index if the deck is long. Filename derived from the deck name, never a full filesystem path.
+- Per slide: `## Slide <n>: <title>` followed by the extracted content. Hidden slides carry a visible `[hidden]` marker.
+- Tables as Markdown tables where honest; otherwise a flagged block.
+- Images either exported next to the Markdown with relative paths and meaningful alt text, or listed as `[image: description]` placeholders when extraction is not possible.
+- Speaker notes in a separate `**Speaker notes:**` block under each slide.
+- A closing section listing: slides converted, slides with unresolved elements, items excluded on purpose, and any check that could not be run.
+- No claim of verification that was not actually performed.
 
-1. 在临时工作目录复制输入文件，保留原文件不变。
-2. 使用当前环境中已安装且许可明确的 PPTX 解析工具读取幻灯片结构。
-3. 按幻灯片顺序写入标题、正文、列表、表格、图表说明、图片替代说明和演讲者备注。
-4. 图片需要导出时，使用相对于 Markdown 的资源路径，并为每张图片给出有意义的替代文字。
-5. 对复杂布局、组合对象、动画、嵌入媒体、公式和 SmartArt 标记为“需要人工复核”，不要猜测其语义。
-6. 将输出与原始 XML 中可见文字的计数或抽样结果比对，记录遗漏、空白页和隐藏页的处理方式。
-7. 打开生成的 Markdown 进行人工抽查，确认表格没有错列、链接没有损坏、资源路径可用。
+## Operating Rules
 
-## 格式建议
-
-- 每页以二级标题开始，例如 `## 幻灯片 3：标题`。
-- 用标准 Markdown 表格表达简单表格；合并单元格或复杂表格改为说明并建议复核。
-- 列表保留层级；无法可靠判断编号时，使用无序列表并说明原因。
-- 备注单独放在引用块或“演讲者备注”小节。
-- 对隐藏页保留显式标记，除非用户明确要求排除。
-
-## Windows 可选增强
-
-在 Windows 上，如用户已安装并允许使用 PowerPoint，可将其自动化接口作为可选的交叉核验来源。该增强不是必需条件；应提供不依赖它的跨平台方案，且不得要求安装专有软件。
-
-## 发布与许可边界
-
-本技能仅提供工作流说明，不附带转换脚本。使用第三方工具或示例代码前，先核实其许可证、再分发条件及依赖许可证；不确定时只记录工具名称和人工操作步骤，不复制代码。
-
-## 完成标准
-
-报告实际执行的转换与核对命令、输入输出位置和已知限制。未运行的核验不得写成已通过。
+- Never state a conversion succeeded on a check that did not run. "Not verified" is an acceptable and expected result.
+- Do not ask for or store credentials, and do not upload the deck to an unapproved third party.
+- Do not use absolute local paths, private client names or unreleased deck contents in examples, summaries or the output filename.
+- Do not fabricate slide content to fill a gap. An empty slide is reported as empty.
+- If the deck contains confidential material the user flagged, keep the output in the same place they asked for, and do not echo its contents back in chat beyond what is needed to confirm the conversion.
+- Only mention a specific conversion tool when it is actually available in the current environment; otherwise describe the operation in plain terms.

@@ -1,14 +1,13 @@
-# Python 缓存
+# Python build artefacts
 __pycache__/
 *.py[cod]
 
-# 编辑器与系统文件
+# Editor and OS noise
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
 
-# 本地生成物
-work/
+# Local scratch
 tmp/
 *.log

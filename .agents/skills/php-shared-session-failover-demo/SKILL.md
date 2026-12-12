@@ -2,58 +2,41 @@
 name: php-shared-session-failover-demo
 metadata:
   display-name: PHP Shared Session Failover Demo
-  short-description: Safely demonstrate shared PHP sessions across failover nodes
-description: 在隔离的预发布环境验证多节点 PHP 共享会话在负载切换后的连续性；当需要演示或排查会话存储与故障切换时使用。
+  use-when: you need evidence that a PHP session survives a load-balancer failover
+  short-description: Prove shared PHP sessions survive a node failover, safely
+description: Plan, run and evidence a demo that PHP server-side sessions survive a load-balancer failover, using an isolated staging environment, a temporary access-controlled probe page and redacted evidence. Trigger phrases: "demo shared php sessions", "prove session failover", "test session persistence across nodes", "示范 PHP session 故障切换".
 ---
 
-# PHP 共享会话故障切换演示
+## Purpose
 
-## 安全边界
+An application spread over several web nodes keeps a user logged in across a failover only if session state does not live on one machine. This skill produces evidence for or against that, without touching production and without publishing a page that leaks session internals. The demonstration is only worth anything if the failover is real and the observation is from the same client session on both sides.
 
-- 只在 staging、实验室或其他私有访问环境执行；演示地址不得公开暴露。
-- 不在生产节点上停止服务、重启服务或制造故障。
-- 只展示脱敏后的诊断信息；不要展示会话内容、用户资料、凭据或基础设施标识。
-- 诊断端点应受访问控制保护，并在测试结束后立即删除。
-- 使用最小权限的服务身份访问共享存储；不要把访问资料写进页面或文档。
+## Workflow
 
-## 前置条件
+1. Confirm the environment is staging or a lab, reachable only from a private network or behind authentication. If the user points at production, decline and offer the staging version.
+2. Establish the baseline: which session handler each node uses, where session state actually lives, whether all nodes point at the same store, and what permissions the service identity has there. Read the current configuration before proposing any change, and record a rollback path.
+3. Create one temporary probe page, deployed to every participating node, that starts a session, issues a random demo id on first visit, increments a counter on later visits, and prints only: node alias, demo id, counter, session storage type. It must not print session identifiers, raw session data, real hostnames, filesystem paths or connection details.
+4. Syntax-check the probe with the PHP runtime each node actually loads. Treat that as a syntax check only, not proof of read and write access to the shared store.
+5. Open one browser session through the load balancer and record the redacted node alias, demo id and counter across several refreshes.
+6. Perform the failover using an approved staging method: drain or mark the current backend unavailable at the balancer. Never stop, restart or kill a production node, and never pull a node the user has not cleared for testing.
+7. Wait for health checks to settle, then refresh in the same browser session. The node alias must change while the demo id persists and the counter keeps increasing.
+8. If the result is wrong, restore the backend first, then investigate in this order: session handler mismatch, store path or credentials divergence, service identity permissions, health-check configuration, sticky-session behaviour masking the fault.
+9. Tear down and report.
 
-1. 至少准备两个 PHP Web 节点和一个经批准的流量分发层，全部位于隔离环境。
-2. 为所有节点配置同一种会话处理方式和同一个受控共享存储位置。
-3. 确认各节点的 PHP 服务身份具有创建、读取、更新和清理会话文件或记录所需的最小权限。
-4. 记录当前配置并准备回退步骤；任何变更先经过变更审批。
+## Output Contract
 
-## 创建临时诊断端点
+- A short plan before any change: nodes, store, probe location, approved failover method, rollback step, and the exact evidence that would count as pass or fail.
+- A result table: timestamp, node alias, demo id, counter, observed switch duration.
+- A verdict of pass, fail or inconclusive, with the specific observation that decided it.
+- A list of configuration differences found between nodes, if any.
+- A cleanup record confirming the probe page, its route and any test session data are gone and the endpoint no longer responds.
+- Anything not executed is labelled not executed.
 
-创建一个最小 PHP 页面，仅用于本次验证。页面应：
+## Operating Rules
 
-- 调用 `session_start()`；
-- 首次访问时生成随机演示标识，并在后续访问中递增计数；
-- 显示经 HTML 转义的节点别名、演示标识、计数和会话存储类型；
-- 不显示会话 ID、会话原始数据、主机真实名称、路径或连接信息。
-
-部署到每个测试节点前，使用该节点实际加载的 PHP 运行时执行语法检查。语法检查只验证语法；还需要在受控浏览器会话中验证实际读写权限。
-
-## 验证步骤
-
-1. 经流量分发层访问诊断端点，记录脱敏后的节点别名、演示标识和计数。
-2. 刷新数次，确认会话持续写入且无警告。
-3. 采用已批准的 staging 故障演练方式，仅将当前测试后端从流量分发层摘除或标记为不可用。不要停止 production node。
-4. 等待健康检查完成后，用同一浏览器会话刷新诊断端点。
-5. 确认服务节点已切换，同时演示标识保持一致、计数持续递增。
-6. 若结果不符，恢复测试后端，检查会话处理方式、共享位置一致性、服务身份权限和健康检查配置。
-
-## 证据与清理
-
-记录测试时间、脱敏节点别名、切换前后计数、观察到的切换时长、语法检查结果和异常信息。对外分享前再次检查资料遮罩。
-
-测试结束后：
-
-1. 删除所有临时诊断端点及其路由。
-2. 清理本次创建的测试会话和临时日志。
-3. 恢复仅为演示而改变的配置与流量状态。
-4. 确认端点已无法访问，再归档脱敏证据。
-
-## 完成标准
-
-只有在节点确实切换、同一浏览器会话保持连续且临时端点已移除时，才能报告演示成功。未执行的检查必须如实标为未执行。
+- Staging or isolated lab only. Production failover tests require a separate explicit approval and are still out of scope here.
+- No credentials, connection strings, storage keys or real infrastructure identifiers in the page, the evidence, the commit or the chat summary.
+- Keep the probe behind authentication or private network access, and delete it when the demo ends. It is a diagnostic, not a feature.
+- Do not disable security controls to make the demo pass, and do not extend session lifetime beyond what the test needs.
+- Do not report success on node switching alone: persistence of the same session across that switch is the actual claim.
+- Restore the environment before drawing conclusions, so a failed test does not leave the lab broken.
