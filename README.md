@@ -11,10 +11,22 @@ No API keys, no installers, no background code. You read the whole skill before 
 | `pptx-to-markdown` | Turns a PowerPoint deck into reviewable Markdown notes, keeping slide order, tables and speaker notes, and flagging what did not survive the conversion. | "convert this deck to markdown", "turn the pptx into notes", "extract the slides" |
 | `academic-literature-search` | Builds a traceable reading list for a research question, checks metadata against public scholarly records, and says what each source does and does not support. | "find papers on", "build a literature list", "do a literature review" |
 | `php-shared-session-failover-demo` | Plans and evidences a staging demo that PHP server-side sessions survive a load-balancer failover, with a redacted probe page and a real rollback. | "demo shared php sessions", "prove session failover", "test session persistence across nodes" |
+| `web-animation-performance` | Finds the paint-bound property behind a janky animation, replaces it with a compositor-layer equivalent, and measures the difference instead of eyeballing it. | "the animation is janky", "fix animation performance", "why does this stutter" |
+| `docx-merge-preserving-headers` | Merges two Word files at the package level so each keeps its own headers, footers and page setup, then verifies by rendered line positions. | "merge these word files", "combine two docs but keep headers" |
+| `excel-dynamic-workbook` | Builds multi-sheet workbooks on live dynamic-array formulas that survive a month change, and verifies every cell against an independent calculation. | "build an excel workbook", "make a monthly summary sheet" |
+| `evidence-based-verification` | Checks the criterion the request actually named, measures the quantity that must change, and reports verified, changed and discussed as separate states. | "verify this actually works", "prove it before you say done" |
 
 ## Install in Muse
 
-Muse installs a skill from a chat message, not from a marketplace. Every skill has a paste-ready prompt in [`install-prompts/`](install-prompts).
+Muse installs a skill from a chat message, not from a marketplace. Every skill has a paste-ready prompt in [`install-prompts/`](install-prompts):
+
+- [`install-prompts/pptx-to-markdown.md`](install-prompts/pptx-to-markdown.md)
+- [`install-prompts/academic-literature-search.md`](install-prompts/academic-literature-search.md)
+- [`install-prompts/php-shared-session-failover-demo.md`](install-prompts/php-shared-session-failover-demo.md)
+- [`install-prompts/web-animation-performance.md`](install-prompts/web-animation-performance.md)
+- [`install-prompts/docx-merge-preserving-headers.md`](install-prompts/docx-merge-preserving-headers.md)
+- [`install-prompts/excel-dynamic-workbook.md`](install-prompts/excel-dynamic-workbook.md)
+- [`install-prompts/evidence-based-verification.md`](install-prompts/evidence-based-verification.md)
 
 1. Open the prompt file for the skill you want, for example [`install-prompts/pptx-to-markdown.md`](install-prompts/pptx-to-markdown.md).
 2. Copy the whole file.
