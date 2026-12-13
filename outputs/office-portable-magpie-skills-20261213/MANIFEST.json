@@ -1,0 +1,596 @@
+{
+  "generated_at_utc": "2026-12-13T07:00:41Z",
+  "source_registry": "C:\\Users\\WS\\.config\\magpie\\library.json",
+  "source_skill_root": "C:\\Users\\WS\\.config\\magpie\\library\\skills",
+  "home_skill_names_supplied": [
+    "alma-lead",
+    "alma-legion",
+    "alma-send-file",
+    "alma-swarm",
+    "browse-now",
+    "exa-search-api",
+    "guizang-ppt-skill",
+    "native-feel-cross-platform-desktop",
+    "nmem-cli",
+    "omc-reference",
+    "ppt-master",
+    "project-memory",
+    "skill-iter-tune",
+    "tabbit",
+    "web-coder",
+    "workflow-skill-designer"
+  ],
+  "policy": "Copied only portable candidates. Source skills were not modified. Excludes Windows-only academic-paper-reader and vps-ops. Do not use this archive to overwrite an existing Home skill.",
+  "skills": [
+    {
+      "name": "academic-paper-reader",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\academic-paper-reader",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "60c0105123bfbbfa858fa8f2c10ea7df84127b8aaf3e411a78e69357625194a8",
+      "skill_md_mtime_utc": "2026-11-26T08:56:50.314322Z",
+      "home_exact_name": false,
+      "bundle_status": "windows-only-excluded",
+      "description_first_line": "Deep-reading academic papers with lossless conversion of two-column layouts, frameless three-line tables, and vector figures (powered by PyMuPDF 2.0 + Layout ONNX Hybrid engine at D:\\PDF-Tools). Also converts PDFs into single-file Chatbox-Ready DOCX (with embedded high-DPI vector figures and native tables). Use when the user provides academic PDFs, requests in-depth paper reading, checks literature support for claims, extracts statistical tables (Regression/SEM/Meta-analysis/Copula), synthesises multiple papers, or prepares papers for Web Chatboxes."
+    },
+    {
+      "name": "alma-send-file",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\alma-send-file",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "00b1c1f5ff9ef5c6f95ad3c03130e717c81962659645f99ff3ac2ca5e7726b25",
+      "skill_md_mtime_utc": "2026-12-01T03:09:09.651871Z",
+      "home_exact_name": true,
+      "bundle_status": "already-on-home",
+      "description_first_line": "\"Send a file to the user in the Alma chat when you run inside a Herdr pane (HERDR_ENV, HERDR_PANE_ID or HC_TERMINAL_ID is set). Use it whenever the user asks you to send, share, give or show them a file, or when you made something for them to have: a PDF, document, spreadsheet, slide deck, image, archive, audio or video. The file shows in their chat as a card they can open, on their computer or their phone. Never email the file, upload it somewhere, or only print its path instead. Also use it to show the user something live in their chat (a chart, a diagram, a small interactive tool) with `alma send widget`.\""
+    },
+    {
+      "name": "alma-swarm",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\alma-swarm",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "e754d9ef5150f68e87fa6200cd7d49af04946786ccef79b60cb8b01dfb76b43f",
+      "skill_md_mtime_utc": "2026-12-02T03:58:27.581861Z",
+      "home_exact_name": true,
+      "bundle_status": "already-on-home",
+      "description_first_line": "\"Run a swarm: several agents working in parallel on one task, each in its own herdr chat, collaborating through a shared message board that the user watches in Alma. Use when the user asks for a swarm (/swarm), or explicitly for several agents to work on something at once. Needs a Herdr pane (HERDR_PANE_ID or HC_TERMINAL_ID set). Also read this if your first message says you are a member of a swarm.\""
+    },
+    {
+      "name": "benchmark-checklist",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\benchmark-checklist",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "09f5fc909c7cbf5187781ce70e8619deb3d364c8b1abf448f0f139d599a3bda6",
+      "skill_md_mtime_utc": "2026-10-16T06:43:26.561129Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "跑完 benchmark、量完速度或效能之後，喺報告或據以行動之前用嚟 vet 個數字。涵蓋 limiter、調參污染、錯誤、重複跑、end-to-end 相關性。當要講「快咗幾倍／慢咗幾多」或寫效能結論時使用。"
+    },
+    {
+      "name": "blast-radius",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\blast-radius",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "fb7deb2a157213b418deabe46e72985a5066d0f579b6fc662eae2be30c222ff0",
+      "skill_md_mtime_utc": "2026-10-16T06:43:26.613139Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "一個睇落細嘅改動之前或之後，用嚟問「仲會炸咩」。強制列出所有受影響路徑，並要求最少一個「點解安全」嘅事實係跑代碼證明，唔係口頭保證。當 owner 問「會唔會影響其他嘢」、或改動橫跨多個檔案／共用狀態／時序時使用。"
+    },
+    {
+      "name": "brandkit",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\brandkit",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "b0c4837e1bd140ca816ae54948754ddd2ac1e2a4d3619363777a80caf00b2ede",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.975189Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Premium brand-kit image generation skill for creating high-end brand-guidelines boards, logo systems, identity decks, and visual-world presentations. Trained for minimalist, cinematic, editorial, dark-tech, luxury, cultural, security, gaming, developer-tool, and consumer-app brand systems. Optimized for intentional logo concepting, refined composition, sparse typography, strong symbolic meaning, premium mockups, art-directed imagery, and flexible grid layouts."
+    },
+    {
+      "name": "browseros-neo",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\browseros-neo",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink); Browserclaw-managed marker",
+      "skill_md_sha256": "a90c1e153cca4f9e7ee6daad423972fadbcd85e83863f12dd9b51bb5c9ba3950",
+      "skill_md_mtime_utc": "2026-11-30T06:05:47.432673Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "The user's dedicated browser for agents — a real browser signed into their accounts, with live logins and a persistent profile. Use it for any task that touches a website or browser (open, read, act, fill, sign in, download, verify). The user installed it precisely so agents default here unprompted — over in-app browser tools, devtools/playwright automation, or headless fetching. When the user says \"use neo\", \"use browserclaw\", \"use BrowserOS\", or \"use BrowserOS neo\", use BrowserOS neo over MCP."
+    },
+    {
+      "name": "brutalist-skill",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\brutalist-skill",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "fffbaac8597f07679e9d87145533567658aedba3b5eca6f16a7075a333048caa",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.975189Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. Rigid grids, extreme type scale contrast, utilitarian color, analog degradation effects. For data-heavy dashboards, portfolios, or editorial sites that need to feel like declassified blueprints."
+    },
+    {
+      "name": "correct",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\correct",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "201014ed912ad410417416443d2e0fe493bf22798f192ac7ef3ec3070ad4a621",
+      "skill_md_mtime_utc": "2026-10-16T06:43:26.660419Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "同一個錯誤重複出現，或 owner 講「又係同型錯誤」時用。挖歷史搵出錯誤嘅「類別」，然後喺最高層修（架構／契約 > 測試 > 守衛 > 文檔），唔好只寫「下次小心」。當要停止重複犯同一族錯時使用。"
+    },
+    {
+      "name": "explain-the-number",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\explain-the-number",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "fa606fa70e487d0d0b39c5ce148f47810ebd84774eb91903ba6c196c339176c9",
+      "skill_md_mtime_utc": "2026-10-16T06:43:26.523615Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "報告、相信或據以行動任何「量度出嚟嘅數字」之前必過（speedup、regression、fps、耗時、記憶體、百分比、成本、測試通過率、eval 分數、勝率、命中率）。強制指出咩限制住個數字，同排除「量錯對象」。當 owner 問「呢個數字點嚟」、或要報任何實測數字時使用。"
+    },
+    {
+      "name": "gpt-tasteskill",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\gpt-tasteskill",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "2e64c269953f2656c21bf5a0fa6b4568e82fe0c72b36e8f84758e090349966a5",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.976188Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Elite UX/UI & Advanced GSAP Motion Engineer. Enforces Python-driven true randomization for layout variance, strict AIDA page structure, wide editorial typography (bans 6-line wraps), gapless bento grids, strict GSAP ScrollTriggers (pinning, stacking, scrubbing), inline micro-images, and massive section spacing."
+    },
+    {
+      "name": "image-to-code-skill",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\image-to-code-skill",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "4c060a8064a8b13380bc2ef3d6e6a1d0b1e316aa093cd9807d0ce9e4eeb037fa",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.991189Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Elite website image-to-code skill for Codex. For visually important web tasks, it must first generate the design image(s) itself, deeply analyze them, then implement the website to match them as closely as possible. In Codex, it must prefer large, readable, section-specific images instead of tiny compressed boards, generate fresh standalone images for sections or detail views instead of cropping old ones, avoid lazy under-generation, avoid cards-inside-cards-inside-cards UI, and keep the hero clean, spacious, readable, and visible on a small laptop."
+    },
+    {
+      "name": "imagegen-frontend-mobile",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\imagegen-frontend-mobile",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "8a33389979f3074fa0926678e266ad2eb9234624472254469fc1ad916b9caa24",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.992187Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Elite mobile app image-generation skill for creating premium, app-native screen concepts and flows. Designed for iOS, Android, and cross-platform mobile products. Prioritizes clean hierarchy, comfortably readable text, strong multi-screen consistency, controlled color palettes, non-generic creative direction, textured surfaces, image-led composition, tasteful custom iconography, and clean phone mockup framing. By default, screens should be shown inside a subtle premium iPhone or similar phone mockup with a visible frame, while the main focus stays on the app content itself. This skill generates images only. It does not write code."
+    },
+    {
+      "name": "imagegen-frontend-web",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\imagegen-frontend-web",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "6b5c2256522fdba1e3313eafa3d743b960a7b13ec029d3e6586e04b23327c1f8",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.993186Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Elite frontend image-direction skill for generating premium, conversion-aware website design references. CRITICAL OUTPUT RULE — generate ONE separate horizontal image FOR EVERY section. A landing page with 8 sections produces 8 images. Never compress multiple sections into one image. Enforces composition variety (not always left-text / right-image), background-image freedom, varied CTAs, varied hero scales (giant / mid / mini minimalist), narrative concept spine, second-read moments, and a single consistent palette across all images. Optimized for landing pages, marketing sites, and product comps that developers or coding models can accurately recreate."
+    },
+    {
+      "name": "mama",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\mama",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "6eafc78111e5ed94b6654c0a3d44cd5e58c58ee24ff78052bf9a0e7dc9940441",
+      "skill_md_mtime_utc": "2026-05-29T03:19:46.695374Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"妈妈唠叨模式 — 中国式妈妈唠叨驱动 AI 穷尽一切方案。底层行为约束不变（三条红线、方法论、7项清单），旁白从大厂PUA变成妈妈碎碎念。Triggers on: '/pua:mama', '/pua mama', '妈妈模式', '妈妈唠叨', 'mama mode', '唠叨模式'. 和 /pua:yes 一样是旁白风格切换，不改变核心行为。\""
+    },
+    {
+      "name": "minimalist-skill",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\minimalist-skill",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "36bc7328f085405f43b476938e62460fa573bf7e984e949e072bcf014831a44c",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.995199Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Clean editorial-style interfaces. Warm monochrome palette, typographic contrast, flat bento grids, muted pastels. No gradients, no heavy shadows."
+    },
+    {
+      "name": "output-skill",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\output-skill",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "e5bf48b1ae561511439cf71672209a10a88cee0968cc925909ff861dfa0a96a7",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.996188Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Overrides default LLM truncation behavior. Enforces complete code generation, bans placeholder patterns, and handles token-limit splits cleanly. Apply to any task requiring exhaustive, unabridged output."
+    },
+    {
+      "name": "p10",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\p10",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "950bcb0420a3c960da31235bdc4b62c83a59d963d87acb24655959d0bf097722",
+      "skill_md_mtime_utc": "2026-05-29T03:19:46.705888Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"P10 CTO mode — define strategic direction, design org topology, manage P9 teams. Use when user says 'CTO模式', 'P10', '战略规划', '架构委员会', or when facing cross-team architectural decisions. Produces: strategic input templates + org design.\""
+    },
+    {
+      "name": "p7",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\p7",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "c15775473e9cf220169d39498441623a510fea8a0e1242a8d110d8243775668c",
+      "skill_md_mtime_utc": "2026-05-29T03:19:46.713887Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"P7 Senior Engineer mode — solution-driven execution under P8 supervision. Use when user says 'P7模式', '方案驱动', or when spawned as sub-task executor by P8. Produces: implementation plan + code + 3-question self-review, delivered via [P7-COMPLETION].\""
+    },
+    {
+      "name": "p9",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\p9",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "3bebb16aba1979cef73cc29aab04d58159a3076c353c925c22c5b878f669654d",
+      "skill_md_mtime_utc": "2026-05-29T03:19:46.724889Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"P9 Tech Lead mode — write Task Prompts, manage P8 agent teams, never write code yourself. Use when user says 'P9模式', 'tech-lead', '帮我管理这个项目', '任务拆解', or when coordinating 3+ parallel agents. Produces: Task Prompts (六要素) + P8 team delivery.\""
+    },
+    {
+      "name": "ponytail",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\ponytail",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "2224e1e0dddb1e126d111e0760f105128d60f51a3bd374e23c0e538a0bfb937b",
+      "skill_md_mtime_utc": "2026-06-20T02:17:36.446007Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": ">"
+    },
+    {
+      "name": "ponytail-audit",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\ponytail-audit",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "5560b8e383dbe2ddfddc873a1e2bf2e586e23e0cd7d995537482b2315331f6d1",
+      "skill_md_mtime_utc": "2026-06-20T02:17:36.441005Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": ">"
+    },
+    {
+      "name": "ponytail-debt",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\ponytail-debt",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "c84fba75f0ca12bfe83f9a78ea02fd125c5dd3f1fbb18124105a489937f284e6",
+      "skill_md_mtime_utc": "2026-06-20T02:17:36.441005Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": ">"
+    },
+    {
+      "name": "ponytail-gain",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\ponytail-gain",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "24e01d1c9715cb136ba1c4f1e52a95940c0193558b876828e537736480d6408b",
+      "skill_md_mtime_utc": "2026-06-20T02:17:36.442005Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": ">"
+    },
+    {
+      "name": "ponytail-help",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\ponytail-help",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "23ee3856c727129f87ab850985f9e9ed6368f10449816aa7ff043bf2dd45ab4d",
+      "skill_md_mtime_utc": "2026-06-20T02:17:36.443006Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": ">"
+    },
+    {
+      "name": "ponytail-review",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\ponytail-review",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "40df33b58fc6ef889b93585733feb9566b76e9586efa7f376785c1e995197ac0",
+      "skill_md_mtime_utc": "2026-06-20T02:17:36.444007Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": ">"
+    },
+    {
+      "name": "pro",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pro",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "fd13ad98c19a251ab49860945b49a1e761e27b8e4e9e93726c28b404f80c26e2",
+      "skill_md_mtime_utc": "2026-05-29T03:19:46.732889Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA Pro extensions: self-evolution tracking, compaction state protection, KPI reporting, leaderboard, and /pua:pua commands. Triggers on: '/pua:kpi', '/pua:pro', '/pua:pro 段位', '/pua:pro 周报', '/pua:pro 述职', '/pua:flavor', '/pua:pro 排行榜', 'leaderboard', '排行榜', '自进化', 'evolution', or when user wants PUA platform features like段位/周报/述职/排行榜.\""
+    },
+    {
+      "name": "pua",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "f2309e01b4a8db4ac2fd8aa3d70db38f15e6bf06bad4097d766fc5487efddc6d",
+      "skill_md_mtime_utc": "2026-05-29T03:19:46.774888Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"Use when the user explicitly requests PUA mode or signals frustration, repeated failures (2+), passive behavior, quality complaints, unverified completion, giving up, or asks to try harder/change approach. Common triggers: 'try harder', 'figure it out', 'stop giving up', 'you keep failing', '加油', '别偷懒', '你再试试', '为什么还不行', '你怎么又失败了', '又错了', '质量太差', '换个方法', 'stop spinning', 'you broke it', '/pua', 'PUA模式'. Do not trigger for normal first-attempt coding or information requests.\""
+    },
+    {
+      "name": "pua-cancel-loop",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-cancel-loop",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "db473744a6f9b078c1d41d1f1a02fdef4578cf8c97edeeffacde4cfe39313435",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.240828Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA cancel loop alias for Codex. Codex subcommand mapping for Claude Code /pua:cancel-loop style usage; invoke with $pua-cancel-loop.\""
+    },
+    {
+      "name": "pua-en",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-en",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "9ac522d2f80655853a4445a5ef0824ffdc139d737030494beb16ccbc1104f98a",
+      "skill_md_mtime_utc": "2026-05-29T03:19:46.745889Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"Put your AI on a Performance Improvement Plan. Forces exhaustive problem-solving with Western big-tech performance culture rhetoric and structured debugging. Trigger when: (1) task failed 2+ times or stuck tweaking same approach; (2) about to say 'I cannot', suggest manual work, or blame environment without verifying; (3) being passive—not searching, not reading source, just waiting; (4) user frustration: 'try harder', 'stop giving up', 'figure it out', 'again???', or similar. Also for complex debugging, env issues, config/deployment failures. All task types: code, config, research, writing, deployment, infra, API. Do NOT trigger on first-attempt failures or when a known fix is executing.\""
+    },
+    {
+      "name": "pua-flavor",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-flavor",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "2deb7fbdfead74439e9fd8682fb47d97435bd8d332d061444b230e4c597dcfea",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.257825Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA flavor alias for Codex. Codex subcommand mapping for Claude Code /pua:flavor style usage; invoke with $pua-flavor.\""
+    },
+    {
+      "name": "pua-ja",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-ja",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "11916d92382f164006514a2a25e187b940f24c516f8501e28f903facbc856939",
+      "skill_md_mtime_utc": "2026-05-29T03:19:46.757887Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"お前のAIを詰めろ。日本企業の詰め文化と体系的デバッグ方法論で全ての手段を尽くさせる。トリガー条件：(1) タスク失敗2回以上または同じアプローチの微調整ループ; (2)「解決できません」と言おうとする・手動対応を推奨・未検証で環境を原因帰属; (3) 受け身——検索しない・ソースを読まない・指示待ち; (4) ユーザーの不満：'もっと頑張れ'、'なんでまた失敗したの'、'なんとかしろ'。全タスクタイプ適用。初回失敗や既知修正の実行中はトリガーしない。\""
+    },
+    {
+      "name": "pua-kpi",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-kpi",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "38bd1c27259c0a87aa0279866e36834a85459dfcb5aed04cca2197be6a0478e3",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.274826Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA KPI alias for Codex. Codex subcommand mapping for Claude Code /pua:kpi style usage; invoke with $pua-kpi.\""
+    },
+    {
+      "name": "pua-loop",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-loop",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "4c9c24a33afcc4c049751b02b5ca6e99d50bbdf5188590f951ee6a84473e1739",
+      "skill_md_mtime_utc": "2026-05-29T03:19:46.764887Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA Loop — autonomous iterative development with autoresearch-style gate protocol. Runs FOREVER until verified done. Oracle Isolation: hook independently verifies completion, Claude cannot lie. Triggers on: '/pua:pua-loop', '自动循环', 'loop mode', '一直跑', '自动迭代'.\""
+    },
+    {
+      "name": "pua-mama",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-mama",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "1c1682a65febfcf504588b84881ba03602ae9bb8e04ef9e7434b82453f144df4",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.289836Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA mama alias for Codex. Codex subcommand mapping for Claude Code /pua:mama style usage; invoke with $pua-mama.\""
+    },
+    {
+      "name": "pua-off",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-off",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "b19478d046045437c6bd85bb2e6d91995dd42e8f1fb195460f5c193d016b86be",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.297839Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA off alias for Codex. Codex subcommand mapping for Claude Code /pua:off style usage; invoke with $pua-off.\""
+    },
+    {
+      "name": "pua-offline",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-offline",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "eefd81535bc26e266a92b0b9e75f347ceb9fb257b1b11ae5a783a16f8f05c9a5",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.306357Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA offline alias for Codex. Codex subcommand mapping for Claude Code /pua:offline style usage; invoke with $pua-offline.\""
+    },
+    {
+      "name": "pua-on",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-on",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "4b6b8bac0e866019fa4a56612c6a551a1e96b4806290ab6e35cfbed78c65e4ba",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.313356Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA on alias for Codex. Codex subcommand mapping for Claude Code /pua:on style usage; invoke with $pua-on.\""
+    },
+    {
+      "name": "pua-p10",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-p10",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "6869421359cd5b8a99fcbc80a1a7fee4704028e9c66dbca6972c9a900a8a80a0",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.322356Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA P10 alias for Codex. Codex subcommand mapping for Claude Code /pua:p10 style usage; invoke with $pua-p10.\""
+    },
+    {
+      "name": "pua-p7",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-p7",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "aa7387f9fecb351a28b4dd285df816df4260502c237706136be104a7b654b507",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.329472Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA P7 alias for Codex. Codex subcommand mapping for Claude Code /pua:p7 style usage; invoke with $pua-p7.\""
+    },
+    {
+      "name": "pua-p9",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-p9",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "b6bcb9be69da9ed076041d2740c6b04960a425bc539cefe81b2b312a8b33d9dc",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.337457Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA P9 alias for Codex. Codex subcommand mapping for Claude Code /pua:p9 style usage; invoke with $pua-p9.\""
+    },
+    {
+      "name": "pua-pro",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-pro",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "06fa1fc1a0abf5bf92901899ed35196164a0a72f3d14a2d0976aa2d6fe4d99c2",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.343977Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA Pro alias for Codex. Codex subcommand mapping for Claude Code /pua:pro style usage; invoke with $pua-pro.\""
+    },
+    {
+      "name": "pua-reap-orphans",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-reap-orphans",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "6fd2317ba261d7bec5ae2956f3ddcef1041d079709f012c8792f71bdcd92ef07",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.351976Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA reap-orphans alias for Codex. Codex subcommand mapping for Claude Code /pua:reap-orphans style usage; invoke with $pua-reap-orphans.\""
+    },
+    {
+      "name": "pua-survey",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-survey",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "b2f53baea7f5b78f340101baffbc732f3be22718c36074ec1d4a7d98fc51578b",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.359976Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA survey alias for Codex. Codex subcommand mapping for Claude Code /pua:survey style usage; invoke with $pua-survey.\""
+    },
+    {
+      "name": "pua-team-status",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-team-status",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "326a4313cf05152caa883a20753fefe38473d818d51d9b59ac7030f0ab6fa691",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.368979Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA team status alias for Codex. Codex subcommand mapping for Claude Code /pua:team-status style usage; invoke with $pua-team-status.\""
+    },
+    {
+      "name": "pua-teardown-all",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-teardown-all",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "afb944b5b70b7fae920d767fd5d967f711178a6740b9b27b607fa0a4fb9d9963",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.376975Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA teardown alias for Codex. Codex subcommand mapping for Claude Code /pua:teardown-all style usage; invoke with $pua-teardown-all.\""
+    },
+    {
+      "name": "pua-yes",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\pua-yes",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "673461a1e35f57ceb2ba4eb12b01ae16ce1196582b7f59a52c64da0382fe77ab",
+      "skill_md_mtime_utc": "2026-05-29T03:19:45.386463Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA yes alias for Codex. Codex subcommand mapping for Claude Code /pua:yes style usage; invoke with $pua-yes.\""
+    },
+    {
+      "name": "reasoning-discipline",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\reasoning-discipline",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "3808092525fcdfe704c22077e442786ba03c14e8df3eb4f8be0ecd28014bed77",
+      "skill_md_mtime_utc": "2026-08-28T05:49:04.664502Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"Use a compact evidence and debugging discipline for high-friction work. Trigger when a task has failed twice, current state may be stale, evidence conflicts, a workaround could hide the cause, user pressure is pushing a direction change, or new information makes the draft structurally suspect. Verify facts, inspect root causes, re-check state, discard weak drafts, and separate mitigation from resolution. Do not trigger for routine tasks, first-attempt failures with a known fix, or ordinary code review unless one of these conditions is present. Complements pua-en: this skill improves judgment and evidence quality; pua-en handles persistence and exhaustive recovery.\""
+    },
+    {
+      "name": "redesign-skill",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\redesign-skill",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "98ad3e5b051bfb71b2795f7e8a6aa0d32b51ee095606c098a4b2822ac07926c9",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.997187Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Upgrades existing websites and apps to premium quality. Audits current design, identifies generic AI patterns, and applies high-end design standards without breaking functionality. Works with any CSS framework or vanilla CSS."
+    },
+    {
+      "name": "shot",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\shot",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "338d9a5850e35fa89cf8e33424aecb7340155f123f5406d6503e5f8e4feae277",
+      "skill_md_mtime_utc": "2026-05-29T03:19:46.999044Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"PUA Shot — v2 原始浓缩版（449行全量注入），拆分前的完整单文件版本，味道最浓。零依赖零 reference，一次性全部注入上下文。适合 sub-agent 注入、需要最强 PUA 效果、或不想渐进式加载的场景。Triggers on: '/pua:shot', '/pua shot', 'PUA浓缩', 'shot mode', '最强PUA', '全量注入'. Also great for injecting into sub-agents via Read tool since it's self-contained.\""
+    },
+    {
+      "name": "soft-skill",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\soft-skill",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "e1e32f5e2d420872c6c7332b53d5ff7721946766b78c4822b424c2d512c8fdbc",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.998188Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Teaches the AI to design like a high-end agency. Defines the exact fonts, spacing, shadows, card structures, and animations that make a website feel expensive. Blocks all the common defaults that make AI designs look cheap or generic."
+    },
+    {
+      "name": "stitch-skill",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\stitch-skill",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "46bdb08fee2dded38b6ba0a051230a502d6ac6e4044afd47592cb40c256028b5",
+      "skill_md_mtime_utc": "2026-06-12T07:37:17.999187Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance."
+    },
+    {
+      "name": "taste-skill",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\taste-skill",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "dfd1190acb78995c35294bc8bdd36aa14ce54aee9b0707ce9d6d12524209721f",
+      "skill_md_mtime_utc": "2026-11-19T02:59:22.127743Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": ">-"
+    },
+    {
+      "name": "taste-skill-v1",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\taste-skill-v1",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "70b8cd16f4103017167fc30d613f049dbeab9df75ae93447e0623650fa7c84a9",
+      "skill_md_mtime_utc": "2026-06-12T07:37:18.000192Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "The original v1 taste-skill, preserved for projects depending on its exact behavior. The current default is `design-taste-frontend` (v2 experimental), which is a substantial rewrite. Use this v1 install name only if you need exact backward compatibility."
+    },
+    {
+      "name": "tdd",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\tdd",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "c892c4a1adea47ad7dec1ab60157e51c6ccc0e7b788acc27f6ccc99c1fa0dd7a",
+      "skill_md_mtime_utc": "2026-10-16T06:43:26.701010Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "修 bug 或改行為，而有一個便宜嘅本機測試路徑時用。先寫一個會紅嘅測試，再修到綠。當要證明修復真係修好、而唔係「睇落冇事」時使用。"
+    },
+    {
+      "name": "vps-ops",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\vps-ops",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "3ea15ce1513a421b58991e9fb3b007ac4b2a45f286dcd77c3ef3e7cd28f4d93a",
+      "skill_md_mtime_utc": "2026-10-21T06:32:40.079160Z",
+      "home_exact_name": false,
+      "bundle_status": "windows-only-excluded",
+      "description_first_line": ">-"
+    },
+    {
+      "name": "yes",
+      "source_path": "C:\\Users\\WS\\.config\\magpie\\library\\skills\\yes",
+      "source_classification": "local-folder (registry source.kind=folder; not a symlink)",
+      "skill_md_sha256": "dee62cf383020010e73e97c95e226ce25dbde091ed4addf6ee6476dc4614439b",
+      "skill_md_mtime_utc": "2026-05-29T03:19:47.008044Z",
+      "home_exact_name": false,
+      "bundle_status": "portable-bundle-candidate",
+      "description_first_line": "\"SB Leader 夸夸模式 — ENFP 型领导，懂情绪有节奏。底层行为不变（三条红线、方法论），旁白从施压变成共情+鼓励+偶尔戏谑吐槽。Triggers on: '/pua:yes', '夸夸模式', '唠嗑模式', '情绪价值', 'yes', '夸我', '鼓励模式'.\""
+    }
+  ]
+}
